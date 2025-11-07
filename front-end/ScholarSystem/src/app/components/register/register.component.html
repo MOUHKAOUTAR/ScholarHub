@@ -1,0 +1,113 @@
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h1>Sign Up</h1>
+            <p>Create your account</p>
+        </div>
+
+        <!-- Messages d'alerte -->
+        <div *ngIf="errorMessage" class="alert alert-error">
+            {{ errorMessage }}
+        </div>
+
+        <div *ngIf="successMessage" class="alert alert-success">
+            {{ successMessage }}
+        </div>
+
+        <form (ngSubmit)="onSubmit()" [formGroup]="registerForm">
+            <!-- Username -->
+            <div class="form-group">
+                <label class="form-label" for="username">Username</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user input-icon"></i>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        class="form-input" 
+                        placeholder="Choose a username"
+                        formControlName="username"
+                        required
+                    >
+                </div>
+                <div *ngIf="username?.invalid && username?.touched" class="error-text">
+                    Username must be at least 3 characters
+                </div>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label class="form-label" for="email">Email</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-envelope input-icon"></i>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        class="form-input" 
+                        placeholder="your@email.com"
+                        formControlName="email"
+                        required
+                    >
+                </div>
+                <div *ngIf="email?.invalid && email?.touched" class="error-text">
+                    Please enter a valid email address
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label class="form-label" for="password">Password</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        class="form-input" 
+                        placeholder="••••••••"
+                        formControlName="password"
+                        required
+                    >
+                </div>
+                <div class="password-strength">
+                    <div class="strength-bar">
+                        <div [class]="getPasswordStrengthClass()" [style.width]="getPasswordStrengthWidth()"></div>
+                    </div>
+                    <span [style.color]="getPasswordStrengthColor()">{{ getPasswordStrengthText() }}</span>
+                </div>
+                <div *ngIf="password?.invalid && password?.touched" class="error-text">
+                    Password must be at least 6 characters
+                </div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-group">
+                <label class="form-label" for="confirmPassword">Confirm Password</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input 
+                        type="password" 
+                        id="confirmPassword" 
+                        class="form-input" 
+                        placeholder="••••••••"
+                        formControlName="password2"
+                        required
+                    >
+                </div>
+                <div *ngIf="registerForm.hasError('passwordsMismatch') && password2?.touched" class="error-text">
+                    Passwords do not match
+                </div>
+            </div>
+
+            <div class="terms">
+                By signing up, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+            </div>
+
+            <button type="submit" class="btn-submit" [disabled]="registerForm.invalid">
+                Create Account
+            </button>
+        </form>
+
+        <div class="login-link">
+            Already have an account? <a routerLink="/login">Log in</a>
+        </div>
+    </div>
+</div>

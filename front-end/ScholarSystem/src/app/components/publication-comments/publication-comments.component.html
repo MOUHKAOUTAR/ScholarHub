@@ -1,0 +1,58 @@
+<div class="comments-section">
+  <h4>Commentaires ({{ getComments().length }})</h4>
+
+  <!-- Formulaire d'ajout de commentaire -->
+  <div class="add-comment-form" *ngIf="currentUser">
+    <div class="form-group">
+      <textarea
+        [(ngModel)]="newComment"
+        placeholder="Ajouter un commentaire..."
+        rows="3"
+        class="form-control"
+        [disabled]="isSubmitting"
+      ></textarea>
+    </div>
+    <button
+      (click)="addComment()"
+      [disabled]="!newComment.trim() || isSubmitting"
+      class="btn btn-primary btn-sm"
+    >
+      <span *ngIf="!isSubmitting">Commenter</span>
+      <span *ngIf="isSubmitting">Publication...</span>
+    </button>
+  </div>
+
+  <div *ngIf="!currentUser" class="alert alert-info">
+    <a routerLink="/login" class="btn btn-sm btn-outline-primary">
+      Connectez-vous pour commenter
+    </a>
+  </div>
+
+  <!-- Liste des commentaires -->
+  <div class="comments-list">
+    <div *ngIf="getComments().length === 0" class="no-comments">
+      <p>Aucun commentaire pour le moment.</p>
+    </div>
+
+    <div *ngFor="let comment of getComments(); let i = index" class="comment-item">
+      <div class="comment-header">
+        <strong class="comment-author">{{ comment.user }}</strong>
+        <span class="comment-date">{{ formatCommentDate(comment.created_at) }}</span>
+        
+        <!-- Bouton de suppression -->
+        <button
+          *ngIf="canDeleteComment(comment)"
+          (click)="deleteComment(i)"
+          class="btn btn-sm btn-outline-danger delete-comment-btn"
+          title="Supprimer ce commentaire"
+        >
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <div class="comment-content">
+        {{ comment.content }}
+      </div>
+    </div>
+  </div>
+</div>

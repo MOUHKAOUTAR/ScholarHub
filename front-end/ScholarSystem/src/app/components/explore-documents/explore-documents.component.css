@@ -1,0 +1,131 @@
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 30px;
+  margin-top: 80px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.95); /* Légèrement transparent */
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  align-items: flex-end;
+  backdrop-filter: blur(10px); /* Effet de flou derrière */
+}
+
+.document-list {
+  margin-top: 20px;
+  display: grid;
+  gap: 24px;
+  background: transparent; /* Fond totalement transparent */
+}
+
+.document-item {
+  background: rgba(255, 255, 255, 0.95); /* Blanc légèrement transparent */
+  border-radius: 16px;
+  box-shadow: 0 4px 25px rgba(0,0,0,0.12); /* Ombre plus prononcée */
+  padding: 28px;
+  margin-bottom: 0;
+  border: 1px solid rgba(240, 242, 245, 0.8);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(8px); /* Effet de verre */
+}
+
+.document-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 35px rgba(0,0,0,0.15);
+  background: rgba(255, 255, 255, 0.98); /* Plus opaque au survol */
+}
+
+.document-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+  background: linear-gradient(135deg, #3a4a7d, #5c6bc0);
+  opacity: 0.9;
+}
+
+/* Contenu plus lisible */
+.document-item h3 {
+  color: #2c3e50;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+  font-size: 1.4rem;
+  line-height: 1.4;
+  padding-right: 20px;
+}
+
+.document-item p {
+  color: #495057;
+  line-height: 1.7;
+  margin: 0 0 20px 0;
+  font-size: 15px;
+  background: rgba(248, 249, 250, 0.7); /* Fond subtil transparent */
+  padding: 16px;
+  border-radius: 8px;
+  border-left: 4px solid rgba(233, 236, 239, 0.8);
+}
+
+/* Tags avec transparence */
+.document-item span {
+  display: inline-block;
+  background: linear-gradient(135deg, rgba(58, 74, 125, 0.9), rgba(92, 107, 192, 0.9));
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-right: 8px;
+  margin-bottom: 8px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(58, 74, 125, 0.2);
+  backdrop-filter: blur(4px);
+}
+
+/* Bouton avec transparence */
+.btn-outline-primary {
+  background: transparent;
+  color: #3a4a7d;
+  border: 2px solid #3a4a7d;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+
+.btn-outline-primary:hover {
+  background: rgba(58, 74, 125, 0.9);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(58, 74, 125, 0.25);
+}
+
+/* État vide avec transparence */
+.document-list:empty::before {
+  content: 'Aucun document trouvé. Essayez de modifier vos critères de recherche.';
+  display: block;
+  text-align: center;
+  padding: 60px 20px;
+  color: #6c757d;
+  font-style: italic;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  font-size: 16px;
+  backdrop-filter: blur(8px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .search-bar {
+    background: rgba(255, 255, 255, 0.98); /* Plus opaque sur mobile */
+    backdrop-filter: none;
+  }
+  
+  .document-item {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: none;
+  }
+}

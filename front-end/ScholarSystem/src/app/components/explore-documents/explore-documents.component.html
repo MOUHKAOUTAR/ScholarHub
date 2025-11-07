@@ -1,0 +1,134 @@
+<div class="container mt-4">
+  <!-- Barre de recherche -->
+  <div class="search-bar card p-3 mb-4">
+    <div class="row g-2 align-items-end">
+      <!-- Tous les champs sans événements (input) ou (change) -->
+      <div class="col-md-3">
+        <label class="form-label">Recherche</label>
+        <input 
+          type="text" 
+          class="form-control" 
+          [(ngModel)]="searchTerm" 
+          placeholder="Mot-clé, titre..."
+        >
+      </div>
+
+      <div class="col-md-2">
+        <label class="form-label">Tag</label>
+        <input 
+          type="text" 
+          class="form-control" 
+          [(ngModel)]="tag" 
+          placeholder="Tag..."
+        >
+      </div>
+
+      <div class="col-md-2">
+        <label class="form-label">Domaine</label>
+        <input 
+          type="text" 
+          class="form-control" 
+          [(ngModel)]="domain" 
+          placeholder="Domaine..."
+        >
+      </div>
+
+      <div class="col-md-2">
+        <label class="form-label">Auteur</label>
+        <input 
+          type="text" 
+          class="form-control" 
+          [(ngModel)]="author" 
+          placeholder="Auteur..."
+        >
+      </div>
+
+      <div class="col-md-2">
+        <label class="form-label">Date</label>
+        <input 
+          type="date" 
+          class="form-control" 
+          [(ngModel)]="date"
+        >
+      </div>
+
+      <div class="col-md-1">
+        <!-- 🔥 Utilisez forceSearch() au lieu de onSearch() -->
+        <button class="btn btn-primary w-100" (click)="forceSearch()" [disabled]="isLoading">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Boutons d'action -->
+    <div class="mt-2 d-flex justify-content-between">
+      <button class="btn btn-outline-secondary btn-sm" (click)="resetFilters()">
+        <i class="fas fa-refresh"></i> Réinitialiser
+      </button>
+      
+      <button class="btn btn-primary btn-sm" (click)="forceSearch()" [disabled]="isLoading">
+        <i class="fas fa-search"></i> Rechercher
+      </button>
+    </div>
+  </div>
+
+  <!-- État de chargement -->
+  <div *ngIf="isLoading" class="text-center my-4">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+    <p class="mt-2">{{ initialLoad ? 'Chargement des documents...' : 'Recherche en cours...' }}</p>
+  </div>
+
+  <!-- Résultats -->
+  <div class="document-list" *ngIf="!isLoading">
+    <h4>
+      {{ hasSearched ? 'Résultats de la recherche' : 'Tous les documents' }} 
+      ({{ documents.length }})
+    </h4>
+    
+    <!-- Message contextuel -->
+    <div *ngIf="documents.length === 0 && hasSearched" class="alert alert-info">
+      <i class="fas fa-info-circle"></i> Aucun document trouvé avec ces critères de recherche.
+      <button class="btn btn-sm btn-outline-info ms-2" (click)="resetFilters()">
+        Voir tous les documents
+      </button>
+    </div>
+
+    <div *ngIf="documents.length === 0 && !hasSearched && !initialLoad" class="alert alert-warning">
+      <i class="fas fa-exclamation-triangle"></i> Aucun document disponible pour le moment.
+    </div>
+
+    <!-- Liste des documents -->
+    <div *ngFor="let doc of documents" class="card mb-3 document-item">
+      <div class="card-body">
+        <h5 class="card-title">{{ doc.title || 'Sans titre' }}</h5>
+        <p class="card-text">{{ doc.content || doc.description || 'Aucune description' }}</p>
+        
+        <div class="document-meta text-muted small mb-2">
+          <span *ngIf="doc.author" class="me-3">
+            <i class="fas fa-user"></i> {{ doc.author }}
+          </span>
+          <span *ngIf="doc.domain" class="me-3">
+            <i class="fas fa-tag"></i> {{ doc.domain }}
+          </span>
+          <span *ngIf="doc.date" class="me-3">
+            <i class="fas fa-calendar"></i> {{ doc.date | date:'dd/MM/yyyy' }}
+          </span>
+        </div>
+
+        <div *ngIf="doc.tags && doc.tags.length" class="mb-2">
+          <span *ngFor="let t of doc.tags" class="badge bg-secondary me-1">
+            #{{ t }}
+          </span>
+        </div>
+
+        <div *ngIf="doc.file_url">
+          <a [href]="doc.file_url" target="_blank" class="btn btn-sm btn-outline-primary">
+            <i class="fas fa-download"></i> Télécharger
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

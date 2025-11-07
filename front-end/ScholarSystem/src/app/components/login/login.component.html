@@ -1,0 +1,63 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1>Login</h1>
+      <p>Access your account</p>
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-error">
+      {{ errorMessage }}
+    </div>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label class="form-label" for="username">Username or Email</label>
+        <div class="input-wrapper">
+          <i class="fas fa-user input-icon"></i>
+          <input 
+            type="text" 
+            id="username" 
+            class="form-input" 
+            placeholder="Your username or email"
+            [(ngModel)]="form.username"
+            name="username"
+            required
+          >
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <div class="input-wrapper">
+          <i class="fas fa-lock input-icon"></i>
+          <input 
+            type="password" 
+            id="password" 
+            class="form-input" 
+            placeholder="••••••••"
+            [(ngModel)]="form.password"
+            name="password"
+            required
+          >
+        </div>
+      </div>
+
+      <div class="form-options">
+        <div class="checkbox-wrapper">
+          <input type="checkbox" id="remember">
+          <label for="remember">Remember me</label>
+        </div>
+        <a href="#" class="forgot-link">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn-submit">
+        Login
+      </button>
+    </form>
+
+    <div class="register-link">
+      Don't have an account? 
+      <a (click)="goToRegister()" class="link-register">Sign up</a>
+    </div>
+  </div>
+</div>

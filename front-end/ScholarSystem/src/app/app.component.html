@@ -1,0 +1,261 @@
+<style>
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+   .navbar-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 120px; /* Hauteur du background coloré */
+    background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+    z-index: 9998; /* En dessous de la navbar */
+  }
+
+  .navbar-nav .dropdown:hover .dropdown-menu {
+    display: block;
+    margin-top: 0;
+  }
+
+  .auth-section {
+    display: flex;
+    align-items: center;
+  }
+
+  /* Animation moderne des nav-links */
+  .navbar-nav .nav-link {
+    position: relative;
+    color: #ffffff !important;
+    transition: color 0.3s ease;
+    padding-bottom: 4px;
+  }
+
+  .navbar-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0%;
+    height: 2px;
+    background-color: #ffffff;
+    transition: all 0.3s ease-in-out;
+    transform: translateX(-50%);
+  }
+
+  .navbar-nav .nav-link:hover::after {
+    width: 80%;
+  }
+
+  .navbar-nav .nav-link:hover {
+    color: #e0e0e0 !important;
+  }
+</style>
+
+<!-- Votre navbar principale -->
+<nav id="main-navbar" class="navbar navbar-expand-lg fixed-top shadow-sm py-3 navbar-visible" style="display: flex !important; visibility: visible !important; position: fixed !important; top: 10px !important; left: 0 !important; right: 0 !important; width: 80% !important; margin-left: auto !important; margin-right: auto !important; z-index: 99999 !important; background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%) !important; border-radius: 12px !important; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;">
+
+  <div class="container-fluid d-flex align-items-center justify-content-between">
+
+    <!-- Logo à gauche -->
+    <a class="navbar-brand fw-bold fs-3 text-white" routerLink="/">
+      <i class="fas fa-graduation-cap me-2"></i>ScholarSystem
+    </a>
+
+    <!-- Liens centrés -->
+    <ul class="navbar-nav d-flex flex-row align-items-center gap-4 mx-auto">
+
+      <!-- Menu About -->
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+          About
+        </a>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="#features">Features</a></li>
+          <li><a class="dropdown-item" href="#how-it-works">How It Works</a></li>
+          <li><a class="dropdown-item" href="#testimonials">Testimonials</a></li>
+          <li><a class="dropdown-item" href="#pricing">Pricing</a></li>
+        </ul>
+      </li>
+
+      <!-- Autres liens -->
+      <li class="nav-item">
+        <a routerLink="/filtrage" class="nav-link fw-semibold text-white">
+          <i class="fas fa-search me-1"></i> Advanced Search
+        </a>
+      </li>
+      
+      <li class="nav-item">
+        <a routerLink="/publish" class="nav-link fw-semibold text-white">
+          <i class="fas fa-upload me-1"></i> Publish
+        </a>
+      </li>
+    </ul>
+
+    <!-- Auth à droite -->
+    <div class="auth-section">
+      <!-- Non connecté -->
+      <ng-container *ngIf="!isAuthenticated()">
+        <a class="btn btn-outline-light btn-sm me-2 d-flex align-items-center justify-content-center"
+          routerLink="/login"
+          style="min-width:32px; min-height:32px; padding:0.15rem 0.4rem; font-size:1rem;">
+          <i class="fas fa-sign-in-alt"></i>
+          <span class="d-none d-lg-inline ms-1">Login</span>
+        </a>
+        <a class="btn btn-outline-light btn-sm me-2 d-flex align-items-center justify-content-center"
+          routerLink="/register"
+          style="min-width:32px; min-height:32px; padding:0.15rem 0.4rem; font-size:1rem;">
+          <i class="fas fa-sign-in-alt"></i>
+          <span class="d-none d-lg-inline ms-1">Register</span>
+        </a>
+      </ng-container>
+
+      <!-- Connecté -->
+      <ng-container *ngIf="isAuthenticated()">
+        <a [routerLink]="['/profile']" class="d-flex align-items-center text-decoration-none me-2">
+          <img [src]="getProfileImage()" alt="Profile" width="32" height="32" class="rounded-circle me-2"
+            style="object-fit: cover; border: 2px solid #fff;">
+          <span class="text-white">{{ getUsername() || 'Profile' }}</span>
+        </a>
+        <button class="btn btn-outline-light btn-sm" (click)="logout()" title="Logout">
+          <i class="fas fa-sign-out-alt"></i>
+        </button>
+      </ng-container>
+    </div>
+  </div>
+</nav>
+
+<!-- Contenu principal -->
+<main style="margin-top:-30px; min-height: calc(100vh - 160px);">
+  <router-outlet></router-outlet>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <i class="fas fa-graduation-cap"></i>
+        <span>ScholarSystem</span>
+      </div>
+      <p class="footer-tagline">Empowering education through technology</p>
+    </div>
+
+    <div class="footer-social">
+      <a href="#" aria-label="Facebook" class="social-link">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+      <a href="#" aria-label="Twitter" class="social-link">
+        <i class="fab fa-twitter"></i>
+      </a>
+      <a href="#" aria-label="LinkedIn" class="social-link">
+        <i class="fab fa-linkedin-in"></i>
+      </a>
+      <a href="#" aria-label="Instagram" class="social-link">
+        <i class="fab fa-instagram"></i>
+      </a>
+    </div>
+
+    <div class="footer-contact">
+      <p><i class="fas fa-envelope"></i> contact{{'@'}}scholarsystem.com</p>
+      <p><i class="fas fa-phone-alt"></i> +(212) 695716888</p>
+    </div>
+
+    <div class="footer-copyright">
+      <p>© 2025 ScholarSystem. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: #343a40;
+    color: #ffffff;
+    padding: 40px 0;
+    font-size: 14px;
+    margin-top: auto;
+  }
+
+  .footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px;
+    gap: 20px;
+  }
+
+  .footer-brand {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+  }
+
+  .footer-logo i {
+    margin-right: 10px;
+  }
+
+  .footer-tagline {
+    margin-top: 10px;
+    font-style: italic;
+    opacity: 0.8;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 15px;
+  }
+
+  .social-link {
+    color: #ffffff;
+    font-size: 20px;
+    transition: color 0.3s ease-in-out;
+  }
+
+  .social-link:hover {
+    color: #007bff;
+  }
+
+  .footer-contact {
+    text-align: right;
+  }
+
+  .footer-contact p {
+    margin: 5px 0;
+  }
+
+  .footer-contact i {
+    margin-right: 10px;
+  }
+
+  .footer-copyright {
+    text-align: center;
+    flex-basis: 100%;
+    margin-top: 20px;
+    opacity: 0.7;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .footer-container {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    .footer-contact {
+      text-align: center;
+    }
+    
+    #main-navbar {
+      width: 95% !important;
+    }
+  }
+</style>
